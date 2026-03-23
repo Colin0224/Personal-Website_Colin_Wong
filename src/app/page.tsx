@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight, Github, Globe2 } from "lucide-react";
 
 import {
   SiTypescript,
@@ -17,8 +18,6 @@ import {
   SiDocker,
   SiGit,
   SiTensorflow,
-  SiOpenai,
-  SiVercel,
   SiHuggingface,
   SiLangchain,
   SiFirebase,
@@ -26,6 +25,53 @@ import {
 import { FaJava, FaCode, FaServer, FaCloud, FaBrain, FaDatabase } from "react-icons/fa";
 
 import { Badge } from "@/components/ui/badge"
+
+type FeaturedProject = {
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  accent: string;
+  tags: string[];
+  liveUrl: string;
+  repoLinks: { label: string; href: string }[];
+};
+
+const featuredProjects = [
+  {
+    title: "Simple Chat App",
+    summary:
+      "Real-time room chat experience with quick room creation, shareable codes, and Socket.IO-powered messaging across a React frontend and TypeScript backend.",
+    image: "/projects/simple-chat-app.png",
+    imageAlt: "Screenshot of the Simple Chat App room entry interface",
+    imageWidth: 384,
+    imageHeight: 600,
+    accent: "💬",
+    tags: ["React", "TypeScript", "Socket.IO", "Express"],
+    liveUrl: "https://chat.luckyhappyfish.com/",
+    repoLinks: [
+      { label: "Frontend", href: "https://github.com/Colin0224/chatFrontend" },
+      { label: "Backend", href: "https://github.com/Colin0224/Chat-Backend" },
+    ],
+  },
+  {
+    title: "Chess Versus Snake",
+    summary:
+      "Experimental browser game that blends classic chess positioning with snake movement into a playful one-screen strategy challenge that is instantly understandable.",
+    image: "/projects/chess-versus-snake.png",
+    imageAlt: "Screenshot of the Chess Versus Snake game board",
+    imageWidth: 560,
+    imageHeight: 611,
+    accent: "🐍",
+    tags: ["React", "TypeScript", "Vite", "chess.js"],
+    liveUrl: "https://chess.luckyhappyfish.com/",
+    repoLinks: [
+      { label: "GitHub", href: "https://github.com/Colin0224/Snake-Versus-Chess" },
+    ],
+  },
+] satisfies FeaturedProject[];
 
 export default function Home() {
   return (
@@ -47,22 +93,22 @@ export default function Home() {
         </div>
 
       </section>
-      <section id="About" className="py-12 bg-[#2D323F] flex">
+      <section id="About" className="flex flex-col gap-6 bg-[#2D323F] py-12 lg:flex-row lg:gap-0">
         {/*About / Skills Section*/}
-        <div className="w-1/2 p-8">
-          <h2 className="text-3xl mb-6 text-white font-sans tracking-tight font-light">Hi, I'm Colin </h2>
+        <div className="w-full px-5 sm:p-8 lg:w-1/2">
+          <h2 className="text-3xl mb-6 text-white font-sans tracking-tight font-light">Hi, I&apos;m Colin </h2>
           <p className="text-gray-300 leading-relaxed text-base font-sans mb-4">
             I am a Software Engineer, with a year of Full Stack Development experience;
             I build full-stack web applications that are fast, secure, and easy to use.
           </p>
           <p className="text-gray-300 leading-relaxed text-base font-sans mb-4">
-            My focus is on the JavaScript ecosystem (React, Angular, TypeScript). Over the last year, I've handled everything from front-end UI components to back-end database optimizations at companies like ClassLink and Unadat.
+            My focus is on the JavaScript ecosystem (React, Angular, TypeScript). Over the last year, I&apos;ve handled everything from front-end UI components to back-end database optimizations at companies like ClassLink and Unadat.
           </p>
           <p className="text-gray-300 leading-relaxed text-base font-sans">
             I graduated from Queens College (CUNY) in three years and I am currently looking for my next Engineering role in the Greater NYC area.
           </p>
         </div>
-        <div className="w-1/2 p-8">
+        <div className="w-full px-5 sm:p-8 lg:w-1/2">
           {/* Skills Header */}
           <h2 className="text-3xl mb-6 text-white font-sans tracking-tight font-light">Skills</h2>
 
@@ -275,20 +321,20 @@ export default function Home() {
       </section>
       <section id="Education" className=" bg-[#2D323F]">
         {/* Experience Section*/}
-        <div className="p-8">
+        <div className="px-5 py-8 sm:p-8">
           <h1 className=" text-3xl mb-2 text-white font-sans tracking-tight font-light">Education </h1>
-          <div className="flex flex-row gap-6 mt-4">
-            <div className="w-1/2 p-4 rounded-xl bg-[#252a33]/50 hover:bg-[#252a33] transition-colors duration-200">
+          <div className="mt-4 flex flex-col gap-6 md:flex-row">
+            <div className="w-full rounded-xl bg-[#252a33]/50 p-4 transition-colors duration-200 hover:bg-[#252a33] md:w-1/2">
               <Image src="/QueensCollege.png" alt="Queens College" unoptimized width={100} height={100} quality={100} className="bg-white rounded-lg shadow-md mb-3" />
               <h2 className="text-white leading-relaxed text-lg font-sans font-bold">Queens College (CUNY)</h2>
               <p className="text-gray-400 text-sm font-sans">Flushing, NY | Aug 2022 - Aug 2025</p>
               <p className="text-gray-300 text-sm font-sans mt-3 space-y-1">
                 <span className="block">🎓 Bachelors in Computer Science</span>
                 <span className="block">⚡ Completed in <span className="text-white font-semibold">3 years</span></span>
-                <span className="block text-gray-400 text-xs mt-2">📚 Data Structures, Algorithms, OS, Databases, Software Engineering, Artificial Inteligence</span>
+                <span className="block text-gray-400 text-xs mt-2">📚 Data Structures, Algorithms, OS, Databases, Software Engineering, Artificial Intelligence</span>
               </p>
             </div>
-            <div className="w-1/2 p-4 rounded-xl bg-[#252a33]/50 hover:bg-[#252a33] transition-colors duration-200">
+            <div className="w-full rounded-xl bg-[#252a33]/50 p-4 transition-colors duration-200 hover:bg-[#252a33] md:w-1/2">
               <Image src="/BronxHSofScience.png" alt="Bronx High School of Science" unoptimized width={70} height={70} quality={100} className="bg-white rounded-lg shadow-md mb-3 p-1" />
               <h2 className="text-white leading-relaxed text-lg font-sans font-bold">Bronx High School of Science</h2>
               <p className="text-gray-400 text-sm font-sans">Bronx, NY | Sept 2018 - June 2022</p>
@@ -301,29 +347,97 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="Projects" className="py-2 bg-[#20242D]">
-        <div className="p-8">
-          <h1 className="text-3xl mb-6 text-white font-sans tracking-tight font-light">Projects</h1>
-          <div className="w-full">
-            {/*Snake Versus Chess*/}
-            <div className="bg-[#252a33] rounded-xl p-5 hover:bg-[#2a303b] transition-colors duration-200 cursor-pointer group">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-2xl">🐍 🆚 ♟️</span>
-                <div className="flex gap-2">
-                  <a href="https://github.com/Colin0224/Snake-Versus-Chess" className="text-gray-400 hover:text-white transition-colors">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
-                  </a>
+      <section id="Projects" className="bg-[#20242D] py-4">
+        <div className="px-5 py-8 sm:p-8">
+          <h1 className="text-3xl text-white font-sans tracking-tight font-light">Projects</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-400">
+            Selected builds that show product polish, full-stack ownership, and a willingness to make software feel memorable without losing usability.
+          </p>
+          <div className="space-y-6">
+            {featuredProjects.map((project) => (
+              <article
+                key={project.title}
+                className="group relative mt-6 rounded-xl bg-[#252a33]/50 p-4 transition-colors duration-200 hover:bg-[#252a33] sm:p-5"
+              >
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.title} live demo`}
+                  className="absolute inset-0 z-10 rounded-xl"
+                />
+                <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center">
+                  <div className="lg:w-[32%] lg:flex-shrink-0">
+                    <div className="rounded-xl border border-gray-700/50 bg-[#1a1d24] p-3">
+                      <div className="flex min-h-[210px] items-center justify-center rounded-lg bg-[#dbe7f5] p-4 sm:min-h-[230px]">
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        loading="eager"
+                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        className="h-auto max-h-[190px] w-auto max-w-full rounded-md object-contain sm:max-h-[220px] lg:max-h-[210px]"
+                      />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-center">
+                    <div>
+                      <div className="flex items-start gap-3">
+                        <span className="mt-1 text-xl">{project.accent}</span>
+                        <div>
+                          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-[1.7rem]">
+                            {project.title}
+                          </h2>
+                          <p className="mt-1 text-sm text-gray-400">Live demo and source links below.</p>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 max-w-xl text-sm leading-7 text-gray-300">{project.summary}</p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="secondary"
+                            className="text-xs"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative z-20 mt-6 flex flex-wrap gap-3">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-gray-700/50 bg-[#1a1d24] px-3 py-2 text-sm text-gray-300 transition-colors hover:border-gray-600 hover:text-white"
+                      >
+                        <Globe2 className="h-4 w-4" />
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      {project.repoLinks.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-gray-700/50 bg-[#1a1d24] px-3 py-2 text-sm text-gray-300 transition-colors hover:border-gray-600 hover:text-white"
+                        >
+                          <Github className="h-4 w-4" />
+                          <span>{link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <a className="text-white text-lg font-bold mb-2 group-hover:text-blue-400 transition-colors" href = "http://chess.luckyhappyfish.com">Chess Versus Snake</a>
-              <p className="text-gray-400 text-sm mb-4"> Fun Project pitting chess against a snake</p>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary" className="text-xs">React</Badge>
-                <Badge variant="secondary" className="text-xs">Vercel</Badge>
-                <Badge variant="secondary" className="text-xs">TypeScript </Badge>
-                <Badge variant="secondary" className="text-xs">Next.js</Badge>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -428,7 +542,7 @@ export default function Home() {
           </div>
 
           <p className="text-gray-500 text-sm mt-12 text-center">
-            © 2024 Colin Wang. Built with Next.js & Tailwind CSS.
+            © 2024 Colin Wong. Built with Next.js & Tailwind CSS.
           </p>
         </div>
       </section>
