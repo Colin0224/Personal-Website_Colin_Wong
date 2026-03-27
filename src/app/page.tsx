@@ -41,6 +41,21 @@ type FeaturedProject = {
 
 const featuredProjects = [
   {
+    title: "PlateMate",
+    summary:
+      "AI-powered culinary assistant that identifies food from photos, lists likely ingredients, and suggests healthier alternatives using a RAG pipeline — food image classification via HuggingFace, ingredient generation via Google Gemini, and grounded recommendations retrieved from a ChromaDB vector database.",
+    image: "/projects/platemate.png",
+    imageAlt: "Screenshot of the PlateMate food analysis interface",
+    imageWidth: 812,
+    imageHeight: 858,
+    accent: "🍽️",
+    tags: ["Python", "FastAPI", "Streamlit", "Docker", "RAG", "ChromaDB", "HuggingFace", "Google Gemini"],
+    liveUrl: "https://huggingface.co/spaces/LuckyHappyFish/Platemate-Refresh",
+    repoLinks: [
+      { label: "GitHub", href: "https://github.com/Colin0224/Liberator" },
+    ],
+  },
+  {
     title: "Simple Chat App",
     summary:
       "Real-time room chat experience with quick room creation, shareable codes, and Socket.IO-powered messaging across a React frontend and TypeScript backend.",
